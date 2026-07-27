@@ -1,0 +1,74 @@
+---
+title: Troubleshooting
+description: Resolve common Glub Browser installation, keyboard, website, download, and update problems.
+---
+
+## Windows blocks the installer
+
+The preview is not yet code-signed. First verify that:
+
+1. the installer came from the official [Glub Browser Releases](https://github.com/Glub-Corporation/glub-browser-releases/releases) page; and
+2. its SHA-256 hash matches `SHA256SUMS.txt`.
+
+After both checks pass, use **More info** and **Run anyway** in SmartScreen.
+
+## Typing triggers browser commands
+
+Select the text field with <kbd>f</kbd> hints. Glub should enter page input
+automatically. If the webpage no longer needs typing, press <kbd>Esc</kbd> to return
+to browser controls.
+
+Some websites replace or move fields after loading. Run <kbd>f</kbd> again and select
+the current field.
+
+## A command does nothing
+
+- Open <kbd>Ctrl</kbd> + <kbd>?</kbd> to see commands for the current view.
+- Remember that uppercase commands such as <kbd>W</kbd>, <kbd>T</kbd>, and
+  <kbd>D</kbd> require <kbd>Shift</kbd>.
+- If a webpage owns a text field, press <kbd>Esc</kbd> before using browser commands.
+- A modal may intentionally limit commands to those shown in its footer.
+
+## A site permission is blocked
+
+Open Window Overview with <kbd>W</kbd>, select the site's tile, and press
+<kbd>i</kbd>. Review the origin and the permission choice in Site Controls.
+
+Sensitive permissions default to denied, and private mode does not retain permission
+exceptions after it ends.
+
+## A site behaves differently in Glub
+
+Try disabling protection for the selected site through Site Controls. Network or
+cosmetic filtering can affect sites that couple application behavior to advertising
+or tracking scripts.
+
+If the site still fails, capture the website address, the action you attempted, and
+whether it works in another Chromium browser before reporting the issue.
+
+## A download disappeared
+
+Leaving private mode clears private download records. It does not delete a file that
+already reached the Windows Downloads folder.
+
+Search Downloads with <kbd>D</kbd>, then <kbd>f</kbd>. Use **Show in folder** when
+that action is available.
+
+## An update has not appeared
+
+Preview updates are checked in the background and install after Glub exits. Confirm
+that:
+
+- you installed a packaged preview rather than running a development build;
+- the machine can reach GitHub; and
+- the newest release is marked as a compatible public preview.
+
+The current preview does not yet include a dedicated in-app updater status screen.
+
+## Report a documentation problem
+
+Use **Edit page** at the bottom of a documentation page to propose a correction, or
+open the [documentation repository](https://github.com/Glub-Corporation/glub-browser-docs).
+Do not include passwords, private browsing history, or other sensitive information in
+an issue or screenshot.
+

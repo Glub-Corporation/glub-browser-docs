@@ -1,0 +1,71 @@
+---
+title: Workspaces and Stash
+description: Preserve browsing contexts and set pages aside without losing them.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import workspacesStash from "../../../assets/workspaces-stash.png";
+
+A Workspace is a saved browsing context: page tiles, their layout, landmarks, and the
+larger task they belong to.
+
+<figure class="glub-shot">
+  <a href={workspacesStash.src}>
+    <img
+      src={workspacesStash.src}
+      alt="Glub Browser showing populated Workspaces and stashed pages"
+      loading="lazy"
+    />
+  </a>
+  <figcaption>
+    Workspaces keep contexts separate visually; Stash holds useful pages outside the
+    current layout.
+  </figcaption>
+</figure>
+
+## Open Workspaces
+
+Press <kbd>W</kbd> from browsing to open Window Overview, then <kbd>W</kbd> again
+to open Workspaces.
+
+From the Workspaces view:
+
+- <kbd>HJKL</kbd> or arrow keys move the selection.
+- <kbd>Enter</kbd> opens the selection.
+- <kbd>/</kbd> searches Workspaces.
+- <kbd>n</kbd> or <kbd>a</kbd> creates a Workspace.
+- <kbd>r</kbd> renames the selected Workspace.
+- <kbd>p</kbd> marks or unmarks a landmark.
+- <kbd>x</kbd> or <kbd>Delete</kbd> deletes the selected Workspace or closes the
+  selected stashed page.
+
+## Stash is not history
+
+Stash is a shared holding area for pages you intentionally keep but do not want in a
+visible layout. A stashed page remains open and available to retrieve.
+
+Browsing history is different: it records pages you visited, including pages that are
+no longer open. See the [History Map](../../guides/history-map/).
+
+### Put a page in Stash
+
+1. Press <kbd>W</kbd> for Window Overview.
+2. Select a tile.
+3. Press <kbd>s</kbd>.
+
+The overview stays open and the other tiles close over the vacated space.
+
+### Retrieve or copy a page
+
+Open [Open Page Control](../../guides/open-page-control/) with <kbd>T</kbd>.
+Depending on the selected page, Glub offers:
+
+- **Grab** with <kbd>g</kbd> to move it into the current Workspace.
+- **Clone** with <kbd>c</kbd> to copy it while leaving the original in place.
+
+<Aside type="caution" title="Workspaces are not identity containers">
+  Normal Workspaces currently share Chromium cookies, cache, and website login
+  sessions. Use private browsing for a temporary website session; do not treat
+  separate Workspaces as separate security profiles.
+</Aside>
+

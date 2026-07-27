@@ -1,0 +1,60 @@
+---
+title: Open Page Control
+description: Search and operate every currently open or stashed Glub Browser page.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import openPageControl from "../../../assets/open-page-control.png";
+
+Open Page Control is the operational inventory of pages that are currently open or
+stashed. It groups them by Workspace and only shows actions that make sense for the
+selected page.
+
+Press <kbd>T</kbd> to open it. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> when you want
+to open it with Find already active.
+
+<figure class="glub-shot">
+  <a href={openPageControl.src}>
+    <img
+      src={openPageControl.src}
+      alt="Glub Browser Open Page Control showing pages grouped by Workspace"
+      loading="lazy"
+    />
+  </a>
+  <figcaption>
+    A displayed letter selects a page first; it does not immediately open it.
+  </figcaption>
+</figure>
+
+## Find and select a page
+
+- Press <kbd>f</kbd> to place focus in Find.
+- Press <kbd>Up</kbd> | <kbd>Down</kbd> to move through results.
+- Press a displayed letter to select that page.
+- Press <kbd>Enter</kbd> to jump when the selected page is available in its
+  Workspace.
+
+The panel is intentionally keyboard-only. Selecting with a letter gives you a chance
+to choose an action instead of immediately changing context.
+
+## Contextual actions
+
+The commands to the right of the footer separator depend on where the page lives:
+
+| Page location | Available actions |
+|---|---|
+| Current Workspace | Stash, Close |
+| Another Workspace | Grab, Clone, Stash, Close |
+| Stash | Grab, Clone, Close |
+
+**Grab** moves a page into the current Workspace. **Clone** creates a copy here while
+leaving the original page where it was.
+
+Stashing a page keeps the panel open so you can continue organizing. Press
+<kbd>T</kbd> or <kbd>Esc</kbd> to close Open Page Control.
+
+<Aside type="note" title="Open pages, not browsing history">
+  This panel does not list every website you visited. Use
+  <kbd>Ctrl</kbd> + <kbd>H</kbd> when you want the historical journey.
+</Aside>
+

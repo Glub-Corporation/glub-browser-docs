@@ -1,0 +1,100 @@
+---
+title: Glub Browser
+description: Keep the page. Keep the path. Meet the keyboard-first spatial browser for Windows.
+template: splash
+hero:
+  title: Keep the page. Keep the path.
+  tagline: Glub Browser replaces the tab strip with spatial page tiles, focused Workspaces, and a transit map of where you have been.
+  image:
+    alt: Glub Browser logo
+    file: ../../assets/glub-icon.png
+  actions:
+    - text: Download for Windows
+      link: https://github.com/Glub-Corporation/glub-browser-releases/releases
+      icon: external
+      variant: primary
+    - text: Learn Glub in five minutes
+      link: /glub-browser-docs/getting-started/five-minute-tour/
+      icon: right-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+import spatialBranching from "../../assets/spatial-branching.png";
+
+<p class="glub-eyebrow">Windows early preview</p>
+
+<p class="glub-lede">
+  Glub is a Chromium-based browser built around page relationships instead of a
+  tab strip. Open a result beside its source, preserve the larger task in a
+  Workspace, and return through a history that reads like a journey.
+</p>
+
+<div class="glub-route-strip" aria-label="The Glub browsing model">
+  <div class="glub-route-stop">
+    <strong>Browse</strong>
+    <span>Use familiar websites with keyboard-native control.</span>
+  </div>
+  <div class="glub-route-stop">
+    <strong>Branch</strong>
+    <span>Place related pages left, right, above, or below.</span>
+  </div>
+  <div class="glub-route-stop">
+    <strong>Organize</strong>
+    <span>Keep project contexts in Workspaces and Stash.</span>
+  </div>
+  <div class="glub-route-stop">
+    <strong>Retrace</strong>
+    <span>See browsing history as connected routes.</span>
+  </div>
+</div>
+
+<figure class="glub-shot">
+  <a href={spatialBranching.src}>
+    <img
+      src={spatialBranching.src}
+      alt="Glub Browser showing related research pages arranged as spatial tiles"
+      loading="eager"
+    />
+  </a>
+  <figcaption>
+    Related pages stay beside the page that produced them. Open the image at full
+    resolution to inspect the interface.
+  </figcaption>
+</figure>
+
+## A browser that remembers the shape of your work
+
+<CardGrid>
+  <Card title="Spatial pages">
+    Open links in a direction and keep the source visible. Your layout becomes a
+    map of the question you are answering. [Learn spatial browsing](./concepts/spatial-browsing/)
+  </Card>
+  <Card title="Workspaces and Stash">
+    Preserve a project as a Workspace, or set a page aside without closing it.
+    [Understand Workspaces](./concepts/workspaces-and-stash/)
+  </Card>
+  <Card title="Keyboard-first control">
+    Browse, arrange pages, search open work, and operate every major panel without
+    reaching for a mouse. [See every command](./reference/keyboard/)
+  </Card>
+  <Card title="History as a journey">
+    Follow transit-style routes through previous pages instead of scanning a flat
+    chronological list. [Explore the History Map](./guides/history-map/)
+  </Card>
+</CardGrid>
+
+## Browser essentials are still here
+
+Glub changes how pages are arranged—not what a browser must do. You can enter URLs,
+sign in to websites, download files, save passwords, control site permissions, use
+private browsing, and block ads and trackers.
+
+The current preview is for **64-bit Windows 10 and Windows 11**. The installer is not
+yet code-signed, so review the [installation and verification steps](./getting-started/install/)
+before running it.
+
+<div class="glub-note">
+  <strong>Start with the tour.</strong> The five-minute guide teaches the mental
+  model in the same order you will encounter it in the browser.
+</div>

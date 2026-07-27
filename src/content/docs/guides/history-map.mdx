@@ -1,0 +1,60 @@
+---
+title: History Map
+description: Navigate browsing history as transit-style routes instead of a flat list.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import historyMap from "../../../assets/history-map.png";
+
+Glub presents browsing history as a journey. Pages are stations on routes, Workspaces
+are the first nodes, and spawned windows become connected branches.
+
+Press <kbd>Ctrl</kbd> + <kbd>H</kbd> to open or close the History Map.
+
+<figure class="glub-shot">
+  <a href={historyMap.src}>
+    <img
+      src={historyMap.src}
+      alt="Glub Browser history displayed as a Nord transit map"
+      loading="lazy"
+    />
+  </a>
+  <figcaption>
+    Routes carry the visual hierarchy; labels and station markers explain the pages
+    along them.
+  </figcaption>
+</figure>
+
+## Read the map
+
+- Ancestors extend to the left.
+- Immediate branches extend to the right.
+- Nested children continue farther right.
+- Spawned tiles use dashed connections.
+- The selected station stays centered.
+- Long or unrelated routes remain collapsed until they are useful.
+
+The map shows only the portion relevant to the current focus, so a large recursive
+history does not need to remain expanded at once.
+
+## Keyboard controls
+
+| Keys | Action |
+|---|---|
+| <kbd>h</kbd> | Move to the parent |
+| <kbd>l</kbd> | Move to the first child |
+| <kbd>j</kbd> | Move to the next nearby route or Workspace |
+| <kbd>k</kbd> | Move to the previous nearby route or Workspace |
+| <kbd>Space</kbd> | Show or hide the selected route |
+| <kbd>f</kbd> | Search pages, sites, and Workspaces |
+| <kbd>Enter</kbd> | Reopen the selected page |
+| <kbd>Esc</kbd> | Close History |
+
+Arrow keys and <kbd>Tab</kbd> | <kbd>Shift</kbd> + <kbd>Tab</kbd> remain available
+for the corresponding navigation and controls.
+
+<Aside type="tip" title="History can outlive a tile">
+  Closing a page removes the live tile, not its recorded visit. History is the place
+  to recover context that is no longer open.
+</Aside>
+

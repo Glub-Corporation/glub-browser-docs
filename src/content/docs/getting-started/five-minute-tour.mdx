@@ -1,0 +1,81 @@
+---
+title: Five-minute tour
+description: Learn the essential Glub Browser workflow from opening a site to retracing your route.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import keyboardHints from "../../../assets/keyboard-hints.png";
+
+Glub is designed to be learned in layers: browse first, branch when it helps, then
+zoom out when the current task grows.
+
+<Aside type="note" title="Uppercase commands">
+  Glub writes shifted letter commands as uppercase letters. For example,
+  <kbd>W</kbd> means hold <kbd>Shift</kbd> and press <kbd>w</kbd>.
+</Aside>
+
+<Steps>
+1. **Search or open a website.** Start typing on Glub's opening page, or press
+   <kbd>Ctrl</kbd> + <kbd>L</kbd> from anywhere to enter a URL or search.
+
+2. **Browse with home-row keys.** When a webpage does not own a text field,
+   <kbd>j</kbd> | <kbd>k</kbd> scroll, <kbd>h</kbd> | <kbd>l</kbd> go back or
+   forward, and <kbd>r</kbd> reloads.
+
+3. **Follow a link without losing its source.** Press <kbd>F</kbd>, type the label
+   shown over a link, then choose a direction with <kbd>h</kbd>, <kbd>j</kbd>,
+   <kbd>k</kbd>, or <kbd>l</kbd>. Press <kbd>Enter</kbd> instead to navigate in
+   the current tile.
+
+4. **Create an independent search tile.** Press <kbd>t</kbd>, then choose
+   <kbd>h</kbd> | <kbd>j</kbd> | <kbd>k</kbd> | <kbd>l</kbd>. Press
+   <kbd>Enter</kbd> to replace the current tile with a fresh search page.
+
+5. **Zoom out to manage the layout.** Press <kbd>W</kbd> for Window Overview.
+   Select a tile with <kbd>HJKL</kbd> or the arrow keys, then press
+   <kbd>Enter</kbd> to focus it.
+
+6. **Move from layout to context.** Press <kbd>W</kbd> again from Window Overview
+   to see Workspaces and Stash. A third <kbd>W</kbd> returns toward browsing.
+
+7. **Find open work or retrace old work.** Press <kbd>T</kbd> for Open Page
+   Control, or <kbd>Ctrl</kbd> + <kbd>H</kbd> for the History Map.
+</Steps>
+
+<figure class="glub-shot">
+  <a href={keyboardHints.src}>
+    <img
+      src={keyboardHints.src}
+      alt="Glub Browser showing keyboard labels and a directional link choice"
+      loading="lazy"
+    />
+  </a>
+  <figcaption>
+    <kbd>F</kbd> labels links, then a direction decides where the new page belongs.
+  </figcaption>
+</figure>
+
+## Input mode is automatic
+
+When you select a text field, the webpage receives normal typing automatically. You
+do not need a separate command to enter input mode. Press <kbd>Esc</kbd> to return
+the keyboard to browser controls.
+
+## The overview cycle
+
+<div class="glub-command-sequence" aria-label="Glub overview cycle">
+  <span>Browsing</span>
+  <span class="arrow">→</span>
+  <span>Window Overview</span>
+  <span class="arrow">→</span>
+  <span>Workspaces</span>
+  <span class="arrow">→</span>
+  <span>Browsing</span>
+</div>
+
+The [keyboard reference](../../reference/keyboard/) lists every command. The command
+bar inside Glub remains the fastest reference because it changes with the view and
+selected item.
+

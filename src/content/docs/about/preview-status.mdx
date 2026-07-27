@@ -1,0 +1,46 @@
+---
+title: Preview status
+description: Current Glub Browser platform support, known boundaries, update behavior, and project status.
+---
+
+Glub Browser is currently an early Windows preview. The public repository distributes
+installers and update metadata; the application source is maintained separately in a
+private repository.
+
+## Available now
+
+- Windows 10 and Windows 11 on x64
+- spatial page tiles and animated directional branching
+- Window Overview, Workspaces, Stash, and landmarks
+- keyboard-first browsing and modal control
+- Open Page Control
+- transit-style History Map
+- Download Tray and searchable Downloads panel
+- local saved passwords and origin-matched fill
+- site permissions and protection controls
+- private browsing with a temporary website session
+- automatic preview updates
+
+## Current boundaries
+
+- The Windows installer is not yet code-signed.
+- There is no macOS or Linux release yet.
+- Normal Workspaces do not isolate cookies or website identity.
+- Password reveal, export, and cross-device sync are unavailable.
+- The updater has no dedicated in-app status surface.
+
+## Update cadence
+
+Packaged builds check for preview updates shortly after launch and periodically while
+running. An available update downloads in the background and installs after the
+browser closes.
+
+Release notes and checksums are published on the official
+[Releases page](https://github.com/Glub-Corporation/glub-browser-releases/releases).
+
+## Planned platform work
+
+macOS and Linux support are planned after the Windows installer, updater, and signing
+path are stable. Cross-platform work will be staged so platform-specific packaging
+does not block improvements to the core browser.
+
