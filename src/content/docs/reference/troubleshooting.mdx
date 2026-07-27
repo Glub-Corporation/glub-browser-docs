@@ -56,14 +56,17 @@ that action is available.
 
 ## An update has not appeared
 
-Preview updates are checked in the background and install after Glub exits. Confirm
-that:
+Preview updates are checked shortly after launch. When one is available, Glub opens
+an update dialog with the version and release notes. Confirm that:
 
 - you installed a packaged preview rather than running a development build;
 - the machine can reach GitHub; and
-- the newest release is marked as a compatible public preview.
+- the newest release is marked as a compatible public preview; and
+- your installed version is 0.1.2 or newer.
 
-The current preview does not yet include a dedicated in-app updater status screen.
+Version 0.1.1 was configured with the wrong update repository and requires one
+manual upgrade from the official Releases page. If a later version begins a
+download but cannot finish it, Glub displays the failure in the update dialog.
 
 ## Report a documentation problem
 
@@ -71,4 +74,3 @@ Use **Edit page** at the bottom of a documentation page to propose a correction,
 open the [documentation repository](https://github.com/Glub-Corporation/glub-browser-docs).
 Do not include passwords, private browsing history, or other sensitive information in
 an issue or screenshot.
-

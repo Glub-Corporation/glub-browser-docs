@@ -47,8 +47,18 @@ steps above should never be skipped.
 ## Automatic preview updates
 
 Packaged builds check the public release repository for preview updates. When an
-update is available, Glub downloads it in the background and installs it after you
-close the browser. It will not force an immediate restart while you are browsing.
+update is available, Glub shows its version and release notes before downloading
+anything.
+
+Choose **Download update** to begin. Glub displays progress and lets you continue
+browsing while the download runs. When it is ready, choose **Restart and update** or
+**Install on exit**. Choose **Later** to dismiss that version for the current browser
+session.
+
+<Aside type="note" title="Updating from 0.1.1">
+  Version 0.1.1 cannot discover the public updater feed. Install version 0.1.2 or
+  newer manually once; subsequent releases can update through Glub.
+</Aside>
 
 The updater uses these release files:
 
@@ -67,4 +77,3 @@ downloaded from websites remain in your normal Downloads folder.
 If you are evaluating the preview, remember that browser profile cleanup and
 application removal are separate actions. Do not manually delete profile folders
 unless a troubleshooting guide specifically identifies the exact path.
-
