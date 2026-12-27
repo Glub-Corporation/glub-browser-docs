@@ -1,79 +1,104 @@
 ---
 title: Install on Windows
-description: Download, verify, and update the Glub Browser Windows preview.
+description: Download, check, install, update, and remove Glub Browser on Windows.
 sidebar:
   order: 1
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
+import setup from "../../../assets/setup.png";
 
-Glub currently supports **64-bit Windows 10 and Windows 11**.
+Glub runs on **64-bit Windows 10 and Windows 11**. The setup file is about 1.5 MB, because Glub
+uses Microsoft Edge WebView2, the web engine that comes with Windows 11 and most Windows 10 PCs.
 
 <Aside type="caution" title="Early preview">
-  The installer is not yet code-signed. Windows SmartScreen may identify Glub as
-  an unknown publisher. Download it only from the official Glub Corporation
-  repository and verify its checksum before running it.
+  The setup file is not yet code-signed, so Windows SmartScreen may call the publisher
+  unknown. Download Glub only from the official Glub Corporation repository, and check
+  the file as shown below.
 </Aside>
 
-## Download and verify Glub
+## Install Glub
 
 <Steps>
-1. Open the official [Glub Browser Releases](https://github.com/Glub-Corporation/glub-browser-releases/releases) page and select the newest preview.
+1. Open the official [Glub Browser Releases](https://github.com/Glub-Corporation/glub-browser-releases/releases) page and pick the newest preview.
 
-2. Download both `Glub-Browser-Setup-<version>-x64.exe` and `SHA256SUMS.txt`.
+2. Download `Glub-Browser-Setup-<version>-x64.exe` and `SHA256SUMS.txt`.
 
-3. Open PowerShell in your Downloads folder and calculate the installer's checksum:
+3. Open PowerShell in your Downloads folder and calculate the file's checksum:
 
    ```powershell
    Get-FileHash .\Glub-Browser-Setup-<version>-x64.exe -Algorithm SHA256
    ```
 
-4. Compare the displayed `Hash` with the installer entry in `SHA256SUMS.txt`. If
-   they do not match, delete the installer and do not run it.
+4. Compare the `Hash` with the one in `SHA256SUMS.txt`. Capital and small letters do not
+   matter. If the values differ, delete the file and do not run it.
 
-5. Run the installer and launch **Glub Browser** from the Start menu or desktop
-   shortcut.
+5. Run the setup file, choose whether you want a desktop shortcut, and select **Install**.
+   Glub opens when it is done, and you can find it in the Start menu.
 </Steps>
 
-## Windows SmartScreen
+<figure class="glub-shot">
+  <img
+    src={setup.src}
+    alt="The setup window, with a desktop shortcut option and Install and Cancel buttons"
+    width="508"
+    height="213"
+    loading="lazy"
+  />
+</figure>
 
-Until production code signing is in place, SmartScreen may show **Windows protected
-your PC**.
+Glub installs for your Windows account only and does not need an administrator. If the PC does not
+have WebView2, setup downloads it from Microsoft first.
 
-After confirming the download source and matching checksum, choose **More info** and
-then **Run anyway**. This warning is expected for the preview, but the verification
-steps above should never be skipped.
+What Glub and its web engine send, and to whom, is listed in [Privacy and data](../../reference/privacy-and-data/).
 
-## Automatic preview updates
+### When SmartScreen appears
 
-Packaged builds check the public release repository for preview updates. When an
-update is available, Glub shows its version and release notes before downloading
-anything.
+Windows may show **Windows protected your PC** because the file is not signed. If the file came from
+the official page and its checksum matches, choose **More info**, then **Run anyway**.
 
-Choose **Download update** to begin. Glub displays progress and lets you continue
-browsing while the download runs. When it is ready, choose **Restart and update** or
-**Install on exit**. Choose **Later** to dismiss that version for the current browser
-session.
+## Updates
 
-<Aside type="note" title="Updating from 0.1.1">
-  Version 0.1.1 cannot discover the public updater feed. Install version 0.1.2 or
-  newer manually once; subsequent releases can update through Glub.
+Glub looks for a new version shortly after it starts and every four hours while it runs. When there is one,
+it shows what changed. Nothing is downloaded until you say so.
+
+| Choice | What happens |
+|---|---|
+| **Download update** | Downloads and checks the new version. You can keep browsing. |
+| **Later** | Hides this version until you next start Glub. |
+| **Restart and update** | Closes Glub and opens the new version, with your Workspace as it was. |
+| **Install on exit** | Keeps the current version open. The next start is the new one. |
+
+Glub compares every download with the checksum of the published release, and discards a file that does
+not match. The web engine is updated separately by Windows, so its security fixes do not wait for a
+Glub release.
+
+## Coming from an older version
+
+### From 0.2.0 or 0.2.1
+
+These versions came as a zip file and cannot update themselves. Close Glub, then install the newest
+version once as described above. Your Workspaces, history, and sign-ins stay. Afterwards, delete the old
+`glub-browser.exe` that you unzipped, so you do not open it by mistake.
+
+### From 0.1.x
+
+Version 0.1.x does not offer the newer versions either, so install the newest one once. On its first start,
+Glub copies your Workspaces and history. **It cannot copy website sign-ins or saved passwords**, so you
+sign in again.
+
+<Aside type="caution" title="Some 0.1.x features are not back yet">
+  Ad blocking, saved passwords, and the Downloads panel are missing from the current version. Read
+  [Preview status](../../about/preview-status/) before you switch. You can keep 0.1.4 installed
+  next to it in the meantime.
 </Aside>
 
-The updater uses these release files:
+When you no longer need 0.1.x, remove it in **Installed apps**, where its entry includes the version number.
+If that also removes the Start menu entry of the new version, run the setup file again.
 
-| File | Purpose |
-|---|---|
-| Windows installer | Installs the full release |
-| `latest.yml` | Describes the newest compatible release |
-| `.blockmap` | Enables smaller differential updates |
-| `SHA256SUMS.txt` | Lets people independently verify downloads |
+## Remove Glub
 
-## Uninstalling
+Open **Settings > Apps > Installed apps** in Windows, find **Glub Browser**, and choose **Uninstall**.
 
-Use **Installed apps** in Windows Settings and uninstall **Glub Browser**. Files you
-downloaded from websites remain in your normal Downloads folder.
-
-If you are evaluating the preview, remember that browser profile cleanup and
-application removal are separate actions. Do not manually delete profile folders
-unless a troubleshooting guide specifically identifies the exact path.
+Glub asks whether to delete your Workspaces, history, and website sign-ins as well. Leave that box empty to
+keep them for a later installation. Files you downloaded stay in your Downloads folder.

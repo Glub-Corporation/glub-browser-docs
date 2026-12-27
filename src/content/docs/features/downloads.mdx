@@ -1,46 +1,27 @@
 ---
 title: Downloads
-description: Find, search, and operate downloads without leaving Glub's keyboard workflow.
+description: How downloads work in the current Glub Browser preview.
 ---
 
-Glub uses two download surfaces:
+import { Aside } from "@astrojs/starlight/components";
 
-- The compact **Download Tray** reports recent activity without taking over browsing.
-- The full **Downloads** panel provides search and file actions.
+Select a download link as you would any other link. The file is saved in your Windows Downloads folder.
 
-Press <kbd>D</kbd> to open or close Downloads.
+While it downloads, the web engine shows a small window over the page with the progress and buttons to
+open the file or its folder.
 
-## Find a download
-
-1. Press <kbd>f</kbd> to focus Find.
-2. Search by filename or website.
-3. Move with <kbd>j</kbd> | <kbd>k</kbd>.
-4. Press <kbd>Tab</kbd> to reach the actions available for that download.
-
-Depending on its state, a download can offer:
-
-- pause or resume;
-- cancel;
-- open the file;
-- show it in its containing folder; or
-- return to the page that started it.
-
-The footer shows only commands that apply to the current item. Press <kbd>D</kbd> or
-<kbd>Esc</kbd> to close the panel.
-
-## Where files are saved
-
-Completed files use your normal Windows Downloads folder. Removing a download record
-from Glub does not delete a completed file from disk.
+<Aside type="note" title="The Downloads panel is not connected yet">
+  Glub's own Downloads panel, opened with <kbd>D</kbd>, was part of version 0.1.x. In the current
+  version it opens but stays empty, even after a download. Use the web engine's window or your
+  Downloads folder instead.
+</Aside>
 
 ## Private downloads
 
-Private browsing keeps download records in its temporary session. Leaving private
-mode removes those records, but files already saved to the Windows Downloads folder
-remain on disk.
+Files you download in private mode are normal files. They stay in your Downloads folder after you leave
+private mode.
 
 ## Updates are separate
 
-Browser updates download in the background through the application updater. They do
-not appear as ordinary website downloads and install after you close Glub.
-
+Updates of Glub itself have their own window and do not appear as downloads. See
+[how updates work](../../getting-started/install/#updates).

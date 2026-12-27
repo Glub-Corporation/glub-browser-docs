@@ -1,46 +1,47 @@
 ---
 title: Preview status
-description: Current Glub Browser platform support, known boundaries, update behavior, and project status.
+description: What the current Glub Browser preview can do, what is still missing, and how it is updated.
 ---
 
-Glub Browser is currently an early Windows preview. The public repository distributes
-installers and update metadata; the application source is maintained separately in a
-private repository.
+Glub Browser is an early Windows preview. Version 0.2.0 was a rebuild: Glub is now a small Windows program
+that uses Microsoft Edge WebView2, the web engine Windows keeps up to date. A few features of the
+0.1.x versions have not been rebuilt yet.
 
 ## Available now
 
-- Windows 10 and Windows 11 on x64
-- spatial page tiles and animated directional branching
+- 64-bit Windows 10 and Windows 11
+- spatial page tiles and directional branching
 - Window Overview, Workspaces, Stash, and landmarks
-- keyboard-first browsing and modal control
+- keyboard-first browsing, with a practice tour for new users
 - Open Page Control
 - transit-style History Map
-- Download Tray and searchable Downloads panel
-- local saved passwords and origin-matched fill
-- site permissions and protection controls
 - private browsing with a temporary website session
-- automatic preview updates
+- a setup file, and updates from inside Glub (from version 0.3.0)
 
-## Current boundaries
+## Not available yet
 
-- The Windows installer is not yet code-signed.
-- There is no macOS or Linux release yet.
-- Normal Workspaces do not isolate cookies or website identity.
-- Password reveal, export, and cross-device sync are unavailable.
-- The updater has no dedicated in-app status surface.
+| Feature | What happens today |
+|---|---|
+| Ad blocking | Sites load with their ads. The web engine still blocks some trackers by itself. |
+| Saved passwords and login filling | Glub does not save passwords. |
+| Downloads panel | Files download normally and the web engine shows its own small window. The panel under <kbd>D</kbd> stays empty. |
+| Site Controls | The panel opens but has no site information. The web engine asks when a site wants a permission. |
+| Clearing cookies and cached files | The options in privacy settings do not work yet. Clearing browsing history activity does. |
+| Moving Glub to another monitor by key | Use the mouse, or <kbd>Win</kbd> + <kbd>Shift</kbd> + an arrow key. |
 
-## Update cadence
+If you depend on one of these, version 0.1.4 still has them. It no longer receives updates, and
+that includes its built-in web engine, so it does not get security fixes.
 
-Packaged builds check for preview updates shortly after launch and periodically while
-running. An available update downloads in the background and installs after the
-browser closes.
+## Other limits
 
-Release notes and checksums are published on the official
+- The setup file is not yet code-signed.
+- There is no macOS or Linux version.
+- Normal Workspaces share cookies and website sign-ins.
+
+## Updates
+
+Installed copies look for a new version shortly after they start and every four hours. You see what changed and
+decide when to download it. [How updates work](../../getting-started/install/#updates)
+
+Every release, with its notes and checksums, is on the official
 [Releases page](https://github.com/Glub-Corporation/glub-browser-releases/releases).
-
-## Planned platform work
-
-macOS and Linux support are planned after the Windows installer, updater, and signing
-path are stable. Cross-platform work will be staged so platform-specific packaging
-does not block improvements to the core browser.
-

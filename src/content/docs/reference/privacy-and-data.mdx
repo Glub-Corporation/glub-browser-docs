@@ -1,65 +1,60 @@
 ---
 title: Privacy and data
-description: Understand how Glub Browser stores Workspaces, website sessions, passwords, permissions, and private data.
+description: What Glub Browser stores, where it stores it, and what it sends.
 ---
 
-Glub's spatial organization does not change the basic trust boundaries of Chromium.
-The distinctions below matter when deciding where to keep sensitive browsing.
+## What stays on your PC
+
+Glub has no account and no sync. Your Workspaces, history, and website data are in one folder:
+
+```text
+%LOCALAPPDATA%\GlubBrowserNext
+```
+
+Updating Glub does not touch this folder. Removing Glub keeps it, unless you choose to delete it
+in the removal window.
+
+## What Glub sends
+
+- **To GitHub:** installed copies ask the public release list whether there is a new version, shortly after
+  they start and every four hours. The request contains Glub's version. As with any request,
+  GitHub sees your IP address.
+- **To Google:** when you type something that is not an address, Glub opens a Google search for it.
+- **To Microsoft:** the web engine, Microsoft Edge WebView2, includes Microsoft Defender SmartScreen, which warns
+  about dangerous sites and downloads. It collects information about them and sends it to Microsoft, as described
+  under [SmartScreen](https://learn.microsoft.com/legal/microsoft-edge/privacy#smartscreen) and in the
+  [Microsoft Privacy Statement](https://aka.ms/privacy). Windows has a switch for it, **SmartScreen for
+  Microsoft Edge**, in the Windows Security app.
+
+The people who make Glub receive nothing about the pages you visit.
 
 ## Normal Workspaces
 
-Normal Workspaces organize context, not identity. They currently share:
+Normal Workspaces organize context, not identity. They share:
 
 - cookies;
-- HTTP cache;
-- website login sessions; and
-- the normal Chromium website profile.
+- cached files; and
+- website sign-ins.
 
 Do not use separate Workspaces as separate security profiles.
 
 ## Private mode
 
-Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to enter or leave private
-mode.
+Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to enter or leave private mode.
 
-Private mode uses a temporary Workspace and in-memory website session. Leaving it
-discards:
-
-- its temporary Workspace;
-- website session data;
-- permission exceptions; and
-- private download records.
-
-Files already downloaded to the Windows Downloads folder remain on disk.
-
-## Passwords
-
-Saved credentials remain local and are encrypted using Windows secure storage. Glub
-matches credentials to their exact HTTPS origin.
-
-The current preview does not provide password reveal, export, or cross-device sync.
+Private mode uses a temporary Workspace and a temporary website session. When you leave it, both are
+gone, and the addresses you visited are not in your history. Files you downloaded stay in your Downloads folder.
 
 ## Permissions
 
-Camera, microphone, location, notifications, and clipboard-read access default to
-denied. An explicit per-site choice is required before Glub allows them.
-
-Open Site Controls from Window Overview to review or change the selected origin.
-
-## Protection
-
-Network requests and cosmetic rules are filtered locally. Protection can be disabled
-for a selected site through Site Controls. Glub does not claim that blocking is
-undetectable.
+The web engine asks before a site can use things like your location, camera, or microphone.
 
 ## Clear browsing data
 
-Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open privacy settings. You can clear:
+Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open privacy settings.
 
-- cookies and site storage;
-- cached files; or
-- HTTP authentication.
+- **Clear browsing history activity** works, and keeps your Workspaces.
+- **Clear selected data**, for cookies, cached files, and HTTP authentication, does not work yet.
 
-Clearing these does not delete saved Workspaces. Review each option in the panel
-before confirming it.
-
+Until it does, you can remove Glub with the option to delete your data and install it again. That also deletes
+your Workspaces.

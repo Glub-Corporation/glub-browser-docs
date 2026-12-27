@@ -13,7 +13,7 @@ export default defineConfig({
     starlight({
       title: "Glub Browser",
       description:
-        "Documentation for Glub Browser, a keyboard-first spatial browser for Windows.",
+        "Documentation for Glub Browser, a small keyboard-first spatial browser for Windows.",
       logo: {
         src: "./src/assets/glub-icon.png",
       },
@@ -77,7 +77,7 @@ export default defineConfig({
           items: [
             { label: "Downloads", slug: "features/downloads" },
             {
-              label: "Site controls and passwords",
+              label: "Site permissions and passwords",
               slug: "features/site-controls-and-passwords",
             },
           ],

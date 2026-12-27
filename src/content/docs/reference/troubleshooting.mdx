@@ -3,14 +3,24 @@ title: Troubleshooting
 description: Resolve common Glub Browser installation, keyboard, website, download, and update problems.
 ---
 
-## Windows blocks the installer
+## Windows blocks the setup file
 
 The preview is not yet code-signed. First verify that:
 
-1. the installer came from the official [Glub Browser Releases](https://github.com/Glub-Corporation/glub-browser-releases/releases) page; and
+1. the file came from the official [Glub Browser Releases](https://github.com/Glub-Corporation/glub-browser-releases/releases) page; and
 2. its SHA-256 hash matches `SHA256SUMS.txt`.
 
 After both checks pass, use **More info** and **Run anyway** in SmartScreen.
+
+## Setup says Glub Browser is open
+
+Setup cannot replace Glub while it runs. Close every Glub window and choose **Try again**. If no window is open,
+end `glub-browser.exe` in Task Manager. Version 0.2.0 could stay behind there after closing.
+
+## Glub could not start
+
+Glub needs Microsoft Edge WebView2. Run the Glub setup file again: it installs WebView2 if it is missing. You can also
+get the Evergreen version from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/consumer/).
 
 ## Typing triggers browser commands
 
@@ -29,44 +39,35 @@ the current field.
 - If a webpage owns a text field, press <kbd>Esc</kbd> before using browser commands.
 - A modal may intentionally limit commands to those shown in its footer.
 
-## A site permission is blocked
+## A site cannot use my camera, microphone, or location
 
-Open Window Overview with <kbd>W</kbd>, select the site's tile, and press
-<kbd>i</kbd>. Review the origin and the permission choice in Site Controls.
-
-Sensitive permissions default to denied, and private mode does not retain permission
-exceptions after it ends.
+The web engine asks once and remembers the answer. If you refused by mistake, there is no way to change it
+for that site inside Glub yet. Check also that Windows allows it under
+**Settings > Privacy & security**, where desktop apps have their own switch.
 
 ## A site behaves differently in Glub
 
-Try disabling protection for the selected site through Site Controls. Network or
-cosmetic filtering can affect sites that couple application behavior to advertising
-or tracking scripts.
+Open the same page in Microsoft Edge, which uses the same web engine. If it fails there too, the cause is the
+site or the engine. If it works there, note the address and what you did when you report it.
 
-If the site still fails, capture the website address, the action you attempted, and
-whether it works in another Chromium browser before reporting the issue.
+## A download is not in the Downloads panel
 
-## A download disappeared
-
-Leaving private mode clears private download records. It does not delete a file that
-already reached the Windows Downloads folder.
-
-Search Downloads with <kbd>D</kbd>, then <kbd>f</kbd>. Use **Show in folder** when
-that action is available.
+The panel under <kbd>D</kbd> is not connected yet and always stays empty. The file is in your Windows Downloads
+folder.
 
 ## An update has not appeared
 
-Preview updates are checked shortly after launch. When one is available, Glub opens
-an update dialog with the version and release notes. Confirm that:
+Glub looks for a new version about 15 seconds after it starts and every four hours. If you expected one:
 
-- you installed a packaged preview rather than running a development build;
-- the machine can reach GitHub; and
-- the newest release is marked as a compatible public preview; and
-- your installed version is 0.1.2 or newer.
+- **Check how you start Glub.** Only the installed copy updates itself. If you open a `glub-browser.exe` that you
+  unzipped, [install Glub once](../../getting-started/install/#from-020-or-021).
+- **Check the version.** Versions before 0.3.0 do not offer the newer versions. Install the newest one once.
+- **Restart Glub.** If you chose **Later**, that version is offered again after a restart.
+- **Check the connection.** The PC must be able to reach `api.github.com` and `github.com`. A failed check shows
+  no message.
 
-Version 0.1.1 was configured with the wrong update repository and requires one
-manual upgrade from the official Releases page. If a later version begins a
-download but cannot finish it, Glub displays the failure in the update dialog.
+If a download fails or does not match the published file, Glub says so and keeps the version you have. It offers the
+update again later, or you can run the newest setup file yourself.
 
 ## Report a documentation problem
 
