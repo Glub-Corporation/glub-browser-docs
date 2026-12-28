@@ -8,7 +8,8 @@ import privateMode from "../../../assets/private-mode.webp";
 
 ## What stays on your PC
 
-Glub has no account and no sync. Your Workspaces, history, and website data are in one folder:
+Glub has no account and no sync. Your Workspaces, history, bookmarks, themes, saved passwords, and website data are in
+one folder:
 
 ```text
 %LOCALAPPDATA%\GlubBrowserNext
@@ -22,7 +23,12 @@ in the removal window.
 - **To GitHub:** installed copies ask the public release list whether there is a new version, shortly after
   they start and every four hours. The request contains Glub's version. As with any request,
   GitHub sees your IP address.
-- **To Google:** when you type something that is not an address, Glub opens a Google search for it.
+- **To easylist.to:** Glub fetches its [ad and tracker lists](../../features/site-controls-and-passwords/#ads-and-trackers)
+  there every few days. The request says nothing about the pages you visit. The site sees your IP address. With
+  blocking turned off in settings, Glub does not ask.
+- **To your search engine:** when you type something that is not an address, Glub opens a search for it. That is
+  Google, unless you [choose another one](../../features/make-glub-your-browser/#search-engine). Suggestions while you
+  type come only from this PC.
 - **To Microsoft:** the web engine, Microsoft Edge WebView2, includes Microsoft Defender SmartScreen, which warns
   about dangerous sites and downloads. It collects information about them and sends it to Microsoft, as described
   under [SmartScreen](https://learn.microsoft.com/legal/microsoft-edge/privacy#smartscreen) and in the
@@ -54,17 +60,29 @@ Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to enter or leave privat
 
 Private mode uses a temporary Workspace and a temporary website session. When you leave it, both are
 gone, and the addresses you visited are not in your history. Files you downloaded stay in your Downloads folder.
+It blocks ads as well, asks for every permission anew, and never saves or fills passwords.
 
 ## Permissions
 
-The web engine asks before a site can use things like your location, camera, or microphone.
+Glub asks before a site can use things like your location, camera, or microphone.
+[How permissions work](../../features/site-controls-and-passwords/#permissions)
+
+## Saved passwords
+
+Glub saves passwords only after you turn that on. They are encrypted for your Windows account, and anyone who uses this
+PC while it is unlocked can sign in as you. [How passwords work](../../features/site-controls-and-passwords/#passwords)
 
 ## Clear browsing data
 
-Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open privacy settings.
+Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open settings.
 
-- **Clear browsing history activity** works, and keeps your Workspaces.
-- **Clear selected data**, for cookies, cached files, and HTTP authentication, does not work yet.
+- **Clear selected data** removes cookies and site data, cached files, or both. Clearing cookies signs you out of
+  websites. You cannot clear a single site there. Your Workspaces, history and saved passwords stay.
+- **Clear browsing history** removes closed pages, page pictures and visit times. This cannot be undone. Open pages, the
+  Stash, notes and landmarks stay.
+- **Delete all saved passwords** removes every saved password.
 
-Until it does, you can remove Glub with the option to delete your data and install it again. That also deletes
-your Workspaces.
+## Addresses that older versions kept
+
+Up to version 0.4.0, the web engine saved the addresses typed into Glub on your PC, also those typed in private mode.
+Version 0.5.0 no longer does this, and deletes the saved ones when it first starts.

@@ -1,0 +1,47 @@
+---
+title: Reader, sound and memory
+description: Read an article without the clutter, mute pages, and let hidden pages sleep.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
+import reader from "../../../assets/reader.webp";
+
+## Reader view
+
+Press <kbd>R</kbd> on an article to see only its text and pictures. The page itself stays loaded underneath, so
+leaving the reader brings you back to where you were.
+
+<Shot
+  image={reader}
+  alt="A travel guide in the reader view: a title, a picture, and short lines of large text"
+>
+  The same page, without its menus and side columns.
+</Shot>
+
+| Keys | Action |
+|---|---|
+| <kbd>R</kbd>, <kbd>h</kbd> or <kbd>Esc</kbd> | Back to the page |
+| <kbd>,</kbd> &vert; <kbd>.</kbd> | Smaller or larger text |
+| <kbd>&lt;</kbd> &vert; <kbd>&gt;</kbd> | Shorter or longer lines |
+
+Scrolling, find and link labels work as they do on a page. Glub says so when a page has no article.
+
+## Mute a page
+
+| Keys | Action |
+|---|---|
+| <kbd>Alt</kbd> + <kbd>M</kbd> | Mute or unmute this page |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> | Mute or unmute the other pages |
+| <kbd>m</kbd> in Open Page Control | Mute the selected page, or the one that plays |
+
+A muted page stays muted when you reload it or follow a link in it, and shows a small **Muted** label.
+
+## Hidden pages sleep
+
+A page you have not seen for 10 minutes pauses, to save memory. It wakes as you left it, without loading again. Pages
+with sound, a call, a download or notifications stay awake. **Let hidden pages sleep** in settings turns this off.
+
+<Aside type="note" title="Reopen a closed page">
+  <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> brings back the pages you closed, newest first.
+</Aside>

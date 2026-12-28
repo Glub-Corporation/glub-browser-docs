@@ -1,0 +1,36 @@
+---
+title: Make Glub your browser
+description: Open links from other apps in Glub, bring your bookmarks over, and choose your search engine.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+Everything here is in settings, under <kbd>Ctrl</kbd> + <kbd>,</kbd>.
+
+## Default browser
+
+Choose **Make Glub the default browser**. Windows lets only you decide this, so the button opens Windows Settings,
+where you pick Glub Browser. From then on, links you click in other apps open in Glub.
+
+## Bookmarks from another browser
+
+**Bring bookmarks over** copies bookmarks from Chrome, Edge, Brave or Vivaldi, or from a bookmarks file that a browser
+exported. Glub reads only the bookmarks of the browser you pick, and changes nothing there.
+
+You choose which folders come along. Each folder becomes a group in the
+[Stash](../../concepts/workspaces-and-stash/), and a small one can become a Workspace instead. No page loads until you
+open it. <kbd>Ctrl</kbd> + <kbd>K</kbd> finds a bookmark by its name, and settings can remove everything you brought over.
+
+## Search engine
+
+Choose Google, DuckDuckGo, Bing, Brave Search, Startpage or Ecosia. With **Another address…** you can use any
+other one: enter its search address with `%s` where your words go.
+
+## Suggestions while you type
+
+The address field suggests pages you have open, your Stash, landmarks, bookmarks and history. Choose one with
+<kbd>Up</kbd> | <kbd>Down</kbd>.
+
+<Aside type="note" title="Nothing you type is sent for suggestions">
+  Suggestions come only from this PC. Your search engine gets your words when you press Enter, not before.
+</Aside>

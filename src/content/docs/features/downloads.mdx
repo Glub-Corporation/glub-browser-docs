@@ -1,27 +1,40 @@
 ---
 title: Downloads
-description: How downloads work in the current Glub Browser preview.
+description: Follow, pause, and open downloads in Glub Browser with the keyboard.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-Select a download link as you would any other link. The file is saved in your Windows Downloads folder.
+Select a download link as you would any other link. The file is saved in your Windows Downloads folder, and a small
+card in the corner shows how far it is. Press <kbd>D</kbd> to open Downloads.
 
-While it downloads, the web engine shows a small window over the page with the progress and buttons to
-open the file or its folder.
+| Keys | Action |
+|---|---|
+| <kbd>j</kbd> &vert; <kbd>k</kbd> | Move between downloads |
+| <kbd>Enter</kbd> | Open the file |
+| <kbd>s</kbd> | Show it in its folder |
+| <kbd>p</kbd> | Pause or resume |
+| <kbd>x</kbd> | Cancel a running download, or take a finished one off the list |
+| <kbd>r</kbd> | Try again |
+| <kbd>g</kbd> | Go to the page it came from |
+| <kbd>c</kbd> | Clear the list. The files stay. |
+| <kbd>f</kbd> | Find a download |
+| <kbd>D</kbd> or <kbd>Esc</kbd> | Close Downloads |
 
-<Aside type="note" title="The Downloads panel is not connected yet">
-  Glub's own Downloads panel, opened with <kbd>D</kbd>, was part of version 0.1.x. In the current
-  version it opens but stays empty, even after a download. Use the web engine's window or your
-  Downloads folder instead.
-</Aside>
+The list is still there after you restart Glub. If a file is on its way when you close Glub, Glub asks first, because
+closing stops it. You can start it again later.
+
+## Files that can change your PC
+
+Glub asks before it opens a program or a script, and names the site it came from. When Windows is not sure that a
+file is safe, Downloads says so. Press <kbd>Enter</kbd> there to keep or delete it.
 
 ## Private downloads
 
 Files you download in private mode are normal files. They stay in your Downloads folder after you leave
-private mode.
+private mode, but the list of them is forgotten.
 
-## Updates are separate
-
-Updates of Glub itself have their own window and do not appear as downloads. See
-[how updates work](../../getting-started/install/#updates).
+<Aside type="note" title="Updates are separate">
+  Updates of Glub itself have their own window and do not appear as downloads. See
+  [how updates work](../../getting-started/install/#updates).
+</Aside>

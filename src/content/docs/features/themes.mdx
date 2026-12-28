@@ -1,0 +1,50 @@
+---
+title: Themes
+description: Pick a theme for Glub Browser, make your own from eight colors, and share it as one line of text.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
+import themes from "../../../assets/themes.webp";
+
+Glub comes with 18 themes. To open them, press <kbd>Ctrl</kbd> + <kbd>,</kbd> for settings, then <kbd>Enter</kbd> on
+**Open themes**.
+
+<Shot
+  image={themes}
+  alt="The theme library: small previews of dark themes such as Catppuccin Mocha, Dracula and Tokyo Night, with light ones below"
+>
+  Moving to a theme tries it on all of Glub at once.
+</Shot>
+
+| Keys | Action |
+|---|---|
+| Arrows or <kbd>HJKL</kbd> | Try a theme |
+| <kbd>Enter</kbd> | Use it |
+| <kbd>e</kbd> | Make your own from it, or edit one of yours |
+| <kbd>c</kbd> | Copy it to share |
+| <kbd>p</kbd> | Go to the field for a shared theme |
+| <kbd>Delete</kbd>, twice | Delete one of your own |
+| <kbd>Esc</kbd> | Go back to the theme you had |
+
+- **Dark:** Glub, Catppuccin Mocha, Dracula, Everforest, GitHub Dark, Gruvbox Dark, Kanagawa, One Dark, Rosé Pine,
+  Solarized Dark, Tokyo Night, High Contrast Dark
+- **Light:** Glub Light, Catppuccin Latte, GitHub Light, Gruvbox Light, Rosé Pine Dawn, Solarized Light
+
+## Make your own
+
+Press <kbd>e</kbd> on the theme that comes closest, give it a name, and change any of its eight colors. Glub mixes
+every other shade from them. When a color would be hard to read, Glub shows a clearer shade of it and tells you which
+one.
+
+## Share a theme
+
+<kbd>c</kbd> copies a theme as one line of text that starts with `glub-theme/`. Send it to anyone who uses Glub. They
+paste the message into **Paste a shared theme here**, and it does not matter if there are other words around the
+line. A shared theme holds a name and eight colors, nothing else.
+
+<Aside type="note" title="Websites keep their own look">
+  A theme changes Glub, not the pages in it. Websites and the reader view follow the light or dark setting of
+  Windows. The link labels inside a page also keep their own colors, so that no site can recognize you by your
+  theme.
+</Aside>

@@ -75,10 +75,19 @@ export default defineConfig({
         {
           label: "Browser essentials",
           items: [
+            {
+              label: "Make Glub your browser",
+              slug: "features/make-glub-your-browser",
+            },
+            { label: "Themes", slug: "features/themes" },
+            {
+              label: "Ads, permissions and passwords",
+              slug: "features/site-controls-and-passwords",
+            },
             { label: "Downloads", slug: "features/downloads" },
             {
-              label: "Site permissions and passwords",
-              slug: "features/site-controls-and-passwords",
+              label: "Reader, sound and memory",
+              slug: "features/reader-sound-and-memory",
             },
           ],
         },
