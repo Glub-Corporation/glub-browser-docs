@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
 import setup from "../../../assets/setup.png";
 
 Glub runs on **64-bit Windows 10 and Windows 11**. The setup file is about 1.5 MB, because Glub
@@ -37,15 +38,10 @@ uses Microsoft Edge WebView2, the web engine that comes with Windows 11 and most
    Glub opens when it is done, and you can find it in the Start menu.
 </Steps>
 
-<figure class="glub-shot">
-  <img
-    src={setup.src}
-    alt="The setup window, with a desktop shortcut option and Install and Cancel buttons"
-    width="508"
-    height="213"
-    loading="lazy"
-  />
-</figure>
+<Shot
+  image={setup}
+  alt="The setup window, with a desktop shortcut option and Install and Cancel buttons"
+/>
 
 Glub installs for your Windows account only and does not need an administrator. If the PC does not
 have WebView2, setup downloads it from Microsoft first.

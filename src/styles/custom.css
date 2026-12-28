@@ -329,8 +329,8 @@ header.header {
   border-color: var(--sl-color-hairline-light);
 }
 
+/* Pictures stay inside the text column. On wide screens the sidebars start right where it ends. */
 .glub-shot {
-  width: 100%;
   margin-block: 2.2rem;
   margin-inline: 0;
   padding: 0;
@@ -338,24 +338,38 @@ header.header {
 
 .glub-shot a {
   display: block;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--nord8) 24%, var(--nord3));
-  border-radius: 0.85rem;
-  background: var(--nord0);
-  box-shadow: 0 1.2rem 3rem color-mix(in srgb, #111722 34%, transparent);
 }
 
 .glub-shot img {
   display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid color-mix(in srgb, var(--nord8) 24%, var(--nord3));
+  border-radius: 0.7rem;
+  box-shadow: 0 1.2rem 3rem color-mix(in srgb, #111722 34%, transparent);
+}
+
+.glub-shot a img {
   width: 100%;
-  margin: 0;
 }
 
 .glub-shot figcaption {
   margin-block-start: 0.75rem;
   color: var(--sl-color-gray-3);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   text-align: center;
+}
+
+.glub-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.8rem 1.4rem;
+  margin-block: 1.6rem 3rem;
+}
+
+.glub-gallery .glub-shot {
+  margin: 0;
 }
 
 .glub-note {
@@ -376,19 +390,6 @@ header.header {
 
 .glub-command-sequence .arrow {
   color: var(--nord9);
-}
-
-@media (min-width: 72rem) {
-  .glub-shot {
-    width: min(
-      72rem,
-      calc(
-        100vw - var(--sl-sidebar-width) - var(--sl-sidebar-width) - 3rem
-      )
-    );
-    margin-inline: 50%;
-    transform: translateX(-50%);
-  }
 }
 
 @media (max-width: 50rem) {

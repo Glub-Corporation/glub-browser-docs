@@ -4,7 +4,11 @@ description: Understand Glub Browser page tiles, directional branching, and spat
 ---
 
 import { Aside } from "@astrojs/starlight/components";
-import spatialBranching from "../../../assets/spatial-branching.png";
+import Shot from "../../../components/Shot.astro";
+import linkBeside from "../../../assets/link-beside.webp";
+import linkDirection from "../../../assets/link-direction.webp";
+import tiles from "../../../assets/tiles.webp";
+import windowOverview from "../../../assets/window-overview.webp";
 
 A tab strip answers one question: which pages are open? Glub also preserves where a
 page came from and where it belongs in the current task.
@@ -24,18 +28,12 @@ Following a link can place its destination:
 | <kbd>l</kbd> | Right of the source |
 | <kbd>Enter</kbd> | In the current tile |
 
-<figure class="glub-shot">
-  <a href={spatialBranching.src}>
-    <img
-      src={spatialBranching.src}
-      alt="Multiple Glub Browser page tiles arranged into a spatial research layout"
-      loading="lazy"
-    />
-  </a>
-  <figcaption>
-    A branch remains beside its source instead of becoming another compressed tab.
-  </figcaption>
-</figure>
+<Shot
+  image={tiles}
+  alt="Three page tiles: a travel guide on the left, and two pages opened from it stacked on the right"
+>
+  The active tile, here at the bottom right, has the bright border. The other pages stay live beside it.
+</Shot>
 
 ## Branch from the page you are reading
 
@@ -43,6 +41,20 @@ Following a link can place its destination:
 2. Type a displayed label.
 3. Press <kbd>HJKL</kbd> for a directional tile, or <kbd>Enter</kbd> to navigate
    in place.
+
+<Shot
+  image={linkDirection}
+  alt="The direction prompt at the bottom of a travel guide: Enter opens the link here, H, J, K and L open a new tile"
+>
+  After you type a label, Glub asks where the page should go.
+</Shot>
+
+<Shot
+  image={linkBeside}
+  alt="The travel guide on the left and the district that was opened from it on the right"
+>
+  <kbd>l</kbd> puts the Arashiyama page to the right of the guide it came from.
+</Shot>
 
 Press lowercase <kbd>f</kbd> when you want to label page actions such as buttons,
 checkboxes, and text fields.
@@ -70,6 +82,13 @@ Additional tile commands:
 Press <kbd>W</kbd> to zoom out. Window Overview is the management surface for the
 current Workspace: focus, move, resize, stash, close, or mark a page without
 putting permanent controls around normal browsing.
+
+<Shot
+  image={windowOverview}
+  alt="Window Overview: the three tiles, smaller, with the selected one outlined and the available keys below"
+>
+  The pages stay live while you arrange them. The bar shows what you can do with the selected tile.
+</Shot>
 
 Site Controls, opened with <kbd>i</kbd>, has no site information in the current preview. See
 [Preview status](../../about/preview-status/).

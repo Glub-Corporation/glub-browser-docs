@@ -20,7 +20,12 @@ hero:
 ---
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
-import spatialBranching from "../../assets/spatial-branching.png";
+import Shot from "../../components/Shot.astro";
+import historyMap from "../../assets/history-map.webp";
+import linkDirection from "../../assets/link-direction.webp";
+import tiles from "../../assets/tiles.webp";
+import windowOverview from "../../assets/window-overview.webp";
+import workspaces from "../../assets/workspaces.webp";
 
 <p class="glub-eyebrow">Windows early preview</p>
 
@@ -49,19 +54,14 @@ import spatialBranching from "../../assets/spatial-branching.png";
   </div>
 </div>
 
-<figure class="glub-shot">
-  <a href={spatialBranching.src}>
-    <img
-      src={spatialBranching.src}
-      alt="Glub Browser showing related research pages arranged as spatial tiles"
-      loading="eager"
-    />
-  </a>
-  <figcaption>
-    Related pages stay beside the page that produced them. Open the image at full
-    resolution to inspect the interface.
-  </figcaption>
-</figure>
+<Shot
+  image={tiles}
+  alt="Glub Browser with three pages side by side: a Kyoto travel guide, one of its districts, and an article about a shrine"
+  eager
+  sizes="(min-width: 72rem) 67.5rem, 100vw"
+>
+  A travel guide, the district it links to, and a shrine to visit. No tab strip, and nothing hidden behind anything else.
+</Shot>
 
 ## A browser that remembers the shape of your work
 
@@ -83,6 +83,44 @@ import spatialBranching from "../../assets/spatial-branching.png";
     chronological list. [Explore the History Map](./guides/history-map/)
   </Card>
 </CardGrid>
+
+## See it work
+
+<div class="glub-gallery">
+
+<Shot
+  image={linkDirection}
+  alt="A travel guide with a prompt to open the chosen link here, or to the left, below, above, or to the right"
+  sizes="(min-width: 50rem) 33rem, 100vw"
+>
+  **Choose where a link lands.** [Spatial browsing](./concepts/spatial-browsing/)
+</Shot>
+
+<Shot
+  image={windowOverview}
+  alt="Window Overview with three live pages and a bar of commands"
+  sizes="(min-width: 50rem) 33rem, 100vw"
+>
+  **Zoom out to rearrange.** [Window Overview](./concepts/spatial-browsing/#window-overview)
+</Shot>
+
+<Shot
+  image={workspaces}
+  alt="Three Workspaces named Kyoto, Night sky and Rust, next to a Stash with two pages"
+  sizes="(min-width: 50rem) 33rem, 100vw"
+>
+  **Keep each project whole.** [Workspaces and Stash](./concepts/workspaces-and-stash/)
+</Shot>
+
+<Shot
+  image={historyMap}
+  alt="The History Map, with routes from the Kyoto Workspace to the pages visited from it"
+  sizes="(min-width: 50rem) 33rem, 100vw"
+>
+  **Go back the way you came.** [History Map](./guides/history-map/)
+</Shot>
+
+</div>
 
 ## Small, and kept up to date
 

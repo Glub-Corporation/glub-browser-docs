@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+// A picture of Glub. The slot is its caption. Large pictures fill the text column and open at full size;
+// ones smaller than the column, such as a dialog, keep their own size so they stay sharp.
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  image,
+  alt,
+  eager = false,
+  sizes = "(min-width: 72rem) 54rem, 100vw",
+} = Astro.props;
+const large = image.width > 1200;
+const widths = [640, 960, 1280, 1728, 2560].filter((width) => width <= image.width);
+---
+
+<figure class="glub-shot">
+  {
+    large ? (
+      <a href={image.src} aria-label={`Open at full size: ${alt}`}>
+        <Image
+          src={image}
+          alt={alt}
+          widths={widths}
+          sizes={sizes}
+          quality={85}
+          loading={eager ? "eager" : "lazy"}
+        />
+      </a>
+    ) : (
+      <Image src={image} alt={alt} loading={eager ? "eager" : "lazy"} />
+    )
+  }
+  {Astro.slots.has("default") && <figcaption><slot /></figcaption>}
+</figure>

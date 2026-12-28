@@ -4,7 +4,8 @@ description: Navigate browsing history as transit-style routes instead of a flat
 ---
 
 import { Aside } from "@astrojs/starlight/components";
-import historyMap from "../../../assets/history-map.png";
+import Shot from "../../../components/Shot.astro";
+import historyMap from "../../../assets/history-map.webp";
 
 Glub presents browsing history as a journey. Pages are stations on routes, Workspaces
 are the first nodes, and spawned windows become connected branches.
@@ -14,26 +15,18 @@ commands require <kbd>Shift</kbd>, this is <kbd>Shift</kbd> + <kbd>h</kbd> on th
 keyboard. <kbd>Ctrl</kbd> + <kbd>H</kbd> remains available as an alternate open or
 close shortcut.
 
-<figure class="glub-shot">
-  <a href={historyMap.src}>
-    <img
-      src={historyMap.src}
-      alt="Glub Browser history displayed as a Nord transit map"
-      loading="lazy"
-    />
-  </a>
-  <figcaption>
-    Routes carry the visual hierarchy; labels and station markers explain the pages
-    along them.
-  </figcaption>
-</figure>
+<Shot
+  image={historyMap}
+  alt="The History Map: routes lead from the Kyoto Workspace to four pages, and from the selected one to three more"
+>
+  The bright route leads to the selected page. The three pages on the right were opened from it and are closed by now, but the map still has them.
+</Shot>
 
 ## Read the map
 
 - Ancestors extend to the left.
 - Immediate branches extend to the right.
 - Nested children continue farther right.
-- Spawned tiles use dashed connections.
 - The selected station stays centered.
 - Long or unrelated routes remain collapsed until they are useful.
 

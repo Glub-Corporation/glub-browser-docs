@@ -11,6 +11,12 @@ npm install
 npm run dev
 ```
 
+## Pictures
+
+Put a picture in `src/assets` and show it with `src/components/Shot.astro`, which keeps it inside the text
+column and makes the smaller sizes. The pictures of Glub come from `selftest pictures` in the application
+repository: 1280 by 800 at double resolution, saved as WebP.
+
 ## Validation
 
 ```powershell

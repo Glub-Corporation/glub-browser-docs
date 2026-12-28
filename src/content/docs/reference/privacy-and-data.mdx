@@ -3,6 +3,9 @@ title: Privacy and data
 description: What Glub Browser stores, where it stores it, and what it sends.
 ---
 
+import Shot from "../../../components/Shot.astro";
+import privateMode from "../../../assets/private-mode.webp";
+
 ## What stays on your PC
 
 Glub has no account and no sync. Your Workspaces, history, and website data are in one folder:
@@ -41,6 +44,13 @@ Do not use separate Workspaces as separate security profiles.
 ## Private mode
 
 Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to enter or leave private mode.
+
+<Shot
+  image={privateMode}
+  alt="A page in private mode, with a small Private label and the exit shortcut in the top right corner"
+>
+  A label in the top right corner shows that you are in private mode, and how to leave it.
+</Shot>
 
 Private mode uses a temporary Workspace and a temporary website session. When you leave it, both are
 gone, and the addresses you visited are not in your history. Files you downloaded stay in your Downloads folder.

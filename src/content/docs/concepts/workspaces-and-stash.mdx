@@ -4,24 +4,18 @@ description: Preserve browsing contexts and set pages aside without losing them.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
-import workspacesStash from "../../../assets/workspaces-stash.png";
+import Shot from "../../../components/Shot.astro";
+import workspaces from "../../../assets/workspaces.webp";
 
 A Workspace is a saved browsing context: page tiles, their layout, landmarks, and the
 larger task they belong to.
 
-<figure class="glub-shot">
-  <a href={workspacesStash.src}>
-    <img
-      src={workspacesStash.src}
-      alt="Glub Browser showing populated Workspaces and stashed pages"
-      loading="lazy"
-    />
-  </a>
-  <figcaption>
-    Workspaces keep contexts separate visually; Stash holds useful pages outside the
-    current layout.
-  </figcaption>
-</figure>
+<Shot
+  image={workspaces}
+  alt="The Workspaces view: a Stash with two pages, and three Workspaces named Kyoto, Night sky and Rust"
+>
+  A trip, a hobby, and something to learn, each with its own layout. The Stash on the left holds two pages for later.
+</Shot>
 
 ## Open Workspaces
 

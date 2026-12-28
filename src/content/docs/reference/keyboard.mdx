@@ -6,12 +6,22 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
+import Shot from "../../../components/Shot.astro";
+import keyList from "../../../assets/key-list.webp";
+
 Uppercase commands require <kbd>Shift</kbd>. For example, <kbd>W</kbd> means
 <kbd>Shift</kbd> + <kbd>w</kbd>. When a modal is open, its footer shows the
 commands that remain available there.
 
 Commands marked with * open a part of Glub that is not finished in the current preview. See
 [Preview status](../../about/preview-status/).
+
+<Shot
+  image={keyList}
+  alt="The key list inside Glub, with groups for the page, tiles, and panels to open"
+>
+  <kbd>Ctrl</kbd> + <kbd>/</kbd> shows the commands for the current view, so you rarely need this page.
+</Shot>
 
 ## Global commands
 

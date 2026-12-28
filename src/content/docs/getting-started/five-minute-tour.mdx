@@ -6,7 +6,11 @@ sidebar:
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
-import keyboardHints from "../../../assets/keyboard-hints.png";
+import Shot from "../../../components/Shot.astro";
+import linkBeside from "../../../assets/link-beside.webp";
+import linkLabels from "../../../assets/link-labels.webp";
+import welcome from "../../../assets/welcome.webp";
+import windowOverview from "../../../assets/window-overview.webp";
 
 Glub is designed to be learned in layers: browse first, branch when it helps, then
 zoom out when the current task grows.
@@ -15,6 +19,13 @@ zoom out when the current task grows.
   Glub offers a hands-on tour the first time you open it. To take it again, press
   <kbd>Ctrl</kbd> + <kbd>/</kbd>, then <kbd>t</kbd>.
 </Aside>
+
+<Shot
+  image={welcome}
+  alt="The welcome screen: Pages sit side by side here, with a small map to try H, J, K and L"
+>
+  What a new user sees first. The small map on the right answers to the keys.
+</Shot>
 
 <Aside type="note" title="Uppercase commands">
   Glub writes shifted letter commands as uppercase letters. For example,
@@ -34,6 +45,20 @@ zoom out when the current task grows.
    <kbd>k</kbd>, or <kbd>l</kbd>. Press <kbd>Enter</kbd> instead to navigate in
    the current tile.
 
+   <Shot
+     image={linkLabels}
+     alt="A travel guide with a small letter label on every link"
+   >
+     <kbd>F</kbd> labels every link. Here, <kbd>z</kbd> picks Arashiyama.
+   </Shot>
+
+   <Shot
+     image={linkBeside}
+     alt="The guide on the left, and the Arashiyama page on the right"
+   >
+     Then <kbd>l</kbd> opens it to the right, with the guide still in view.
+   </Shot>
+
 4. **Create an independent search tile.** Press <kbd>t</kbd>, then choose
    <kbd>h</kbd> | <kbd>j</kbd> | <kbd>k</kbd> | <kbd>l</kbd>. Press
    <kbd>Enter</kbd> to replace the current tile with a fresh search page. The
@@ -44,25 +69,19 @@ zoom out when the current task grows.
    Select a tile with <kbd>HJKL</kbd> or the arrow keys, then press
    <kbd>Enter</kbd> to focus it.
 
+   <Shot
+     image={windowOverview}
+     alt="Window Overview with three tiles and a bar of commands"
+   >
+     Window Overview, with the keys that work there.
+   </Shot>
+
 6. **Move from layout to context.** Press <kbd>W</kbd> again from Window Overview
    to see Workspaces and Stash. A third <kbd>W</kbd> returns toward browsing.
 
 7. **Find open work or retrace old work.** Press <kbd>T</kbd> for Open Page
    Control, or <kbd>H</kbd> for the History Map.
 </Steps>
-
-<figure class="glub-shot">
-  <a href={keyboardHints.src}>
-    <img
-      src={keyboardHints.src}
-      alt="Glub Browser showing keyboard labels and a directional link choice"
-      loading="lazy"
-    />
-  </a>
-  <figcaption>
-    <kbd>F</kbd> labels links, then a direction decides where the new page belongs.
-  </figcaption>
-</figure>
 
 ## Input mode is automatic
 
