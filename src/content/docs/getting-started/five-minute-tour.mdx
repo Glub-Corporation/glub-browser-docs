@@ -8,7 +8,6 @@ sidebar:
 import { Aside, Steps } from "@astrojs/starlight/components";
 import Shot from "../../../components/Shot.astro";
 import linkBeside from "../../../assets/link-beside.webp";
-import linkLabels from "../../../assets/link-labels.webp";
 import welcome from "../../../assets/welcome.webp";
 import windowOverview from "../../../assets/window-overview.webp";
 
@@ -33,39 +32,37 @@ zoom out when the current task grows.
 </Aside>
 
 <Steps>
-1. **Search or open a website.** Start typing on Glub's opening page, or press
-   <kbd>Ctrl</kbd> + <kbd>L</kbd> from anywhere to enter a URL or search.
+1. **Search or open a website.** Start typing on Glub's opening page. Later, press
+   <kbd>o</kbd> to search in the tile you are in, or <kbd>Ctrl</kbd> + <kbd>L</kbd>
+   to edit the address of the page.
 
 2. **Browse with home-row keys.** When a webpage does not own a text field,
    <kbd>j</kbd> | <kbd>k</kbd> scroll, <kbd>h</kbd> | <kbd>l</kbd> go back or
    forward, and <kbd>r</kbd> reloads.
 
-3. **Follow a link without losing its source.** Press <kbd>F</kbd>, type the label
-   shown over a link, then choose a direction with <kbd>h</kbd>, <kbd>j</kbd>,
-   <kbd>k</kbd>, or <kbd>l</kbd>. Press <kbd>Enter</kbd> instead to navigate in
-   the current tile.
-
-   <Shot
-     image={linkLabels}
-     alt="A travel guide with a small letter label on every link"
-   >
-     <kbd>F</kbd> labels every link. Here, <kbd>z</kbd> picks Arashiyama.
-   </Shot>
+3. **Follow a link without losing its source.** Press <kbd>f</kbd> to put blue
+   letters on the links, and type the letters of the one you want. Then choose a
+   direction with <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, or <kbd>l</kbd>. Press
+   <kbd>Enter</kbd> instead to open it in the current tile.
 
    <Shot
      image={linkBeside}
      alt="The guide on the left, and the Arashiyama page on the right"
    >
-     Then <kbd>l</kbd> opens it to the right, with the guide still in view.
+     <kbd>l</kbd> opened the link to the right, with the guide still in view.
    </Shot>
 
-4. **Create an independent search tile.** Press <kbd>t</kbd>, then choose
+4. **Press buttons and fill in forms.** Press <kbd>i</kbd> to put yellow letters on
+   buttons, menus and text boxes. <kbd>Tab</kbd> changes between these and the
+   links, and <kbd>Esc</kbd> takes the letters away.
+
+5. **Create an independent search tile.** Press <kbd>t</kbd>, then choose
    <kbd>h</kbd> | <kbd>j</kbd> | <kbd>k</kbd> | <kbd>l</kbd>. Press
    <kbd>Enter</kbd> to replace the current tile with a fresh search page. The
    direction prompt groups <kbd>Enter</kbd> under **Current** and directional keys
    under **New tile**.
 
-5. **Zoom out to manage the layout.** Press <kbd>W</kbd> for Window Overview.
+6. **Zoom out to manage the layout.** Press <kbd>W</kbd> for Window Overview.
    Select a tile with <kbd>HJKL</kbd> or the arrow keys, then press
    <kbd>Enter</kbd> to focus it.
 
@@ -76,16 +73,16 @@ zoom out when the current task grows.
      Window Overview, with the keys that work there.
    </Shot>
 
-6. **Move from layout to context.** Press <kbd>W</kbd> again from Window Overview
+7. **Move from layout to context.** Press <kbd>W</kbd> again from Window Overview
    to see Workspaces and Stash. A third <kbd>W</kbd> returns toward browsing.
 
-7. **Find open work or retrace old work.** Press <kbd>T</kbd> for Open Page
+8. **Find open work or retrace old work.** Press <kbd>T</kbd> for Open Page
    Control, or <kbd>H</kbd> for the History Map.
 </Steps>
 
 ## Input mode is automatic
 
-When you select a text field, the webpage receives normal typing automatically. You
+When you select a text field, with <kbd>i</kbd> or the mouse, the webpage receives normal typing automatically. You
 do not need a separate command to enter input mode. Press <kbd>Esc</kbd> to return
 the keyboard to browser controls.
 

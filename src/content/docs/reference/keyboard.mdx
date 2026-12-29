@@ -6,19 +6,13 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-import Shot from "../../../components/Shot.astro";
-import keyList from "../../../assets/key-list.webp";
-
 Uppercase commands require <kbd>Shift</kbd>. For example, <kbd>W</kbd> means
 <kbd>Shift</kbd> + <kbd>w</kbd>. When a modal is open, its footer shows the
 commands that remain available there.
 
-<Shot
-  image={keyList}
-  alt="The key list inside Glub, with groups for the page, tiles, and panels to open"
->
-  <kbd>Ctrl</kbd> + <kbd>/</kbd> shows the commands for the current view, so you rarely need this page.
-</Shot>
+Glub shows the commands for the current view when you press <kbd>Ctrl</kbd> + <kbd>/</kbd>,
+so you rarely need this page. It covers version 0.6.0.
+[Some keys were different before](#keys-that-changed-in-060).
 
 ## Global commands
 
@@ -26,15 +20,15 @@ commands that remain available there.
 |---|---|
 | <kbd>Ctrl</kbd> + <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>?</kbd> | Show commands for the current view |
 | <kbd>Ctrl</kbd> + <kbd>/</kbd>, then <kbd>t</kbd> | Take the practice tour |
-| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Search or enter a URL |
+| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Edit the address of the page, or search |
 | <kbd>Ctrl</kbd> + <kbd>K</kbd> | Open Page Control with Find active |
 | <kbd>H</kbd> | Open History while browsing |
 | <kbd>Ctrl</kbd> + <kbd>H</kbd> | Alternate open or close shortcut for History |
 | <kbd>Ctrl</kbd> + <kbd>,</kbd> | Open settings |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | Enter or leave private mode |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> or <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Reopen closed pages, newest first |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | Move Glub to another monitor |
-| <kbd>Alt</kbd> + <kbd>P</kbd> | Answer what a site asks |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> | [Move and resize Glub](#move-and-resize-glub) |
+| <kbd>Alt</kbd> + <kbd>P</kbd> | Answer a camera, location or other request |
 | <kbd>Alt</kbd> + <kbd>M</kbd> | Mute or unmute the page |
 | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> | Mute or unmute the other pages |
 | <kbd>Esc</kbd> | Close the current surface or leave page input |
@@ -43,6 +37,7 @@ commands that remain available there.
 
 | Keys | Action |
 |---|---|
+| <kbd>o</kbd> | Search or type an address in this tile |
 | <kbd>h</kbd> | Back |
 | <kbd>l</kbd> | Forward |
 | <kbd>r</kbd> | Reload |
@@ -62,14 +57,25 @@ commands that remain available there.
 | <kbd>/</kbd> | Find in page |
 | <kbd>n</kbd> | Next find result |
 | <kbd>N</kbd> | Previous find result |
-| <kbd>f</kbd> | Label page actions |
-| <kbd>F</kbd> | Label links for directional opening |
+| <kbd>f</kbd> | Put letters on links |
+| <kbd>i</kbd> | Put letters on buttons, menus and text boxes |
 | <kbd>[[</kbd> | Previous semantic URL |
 | <kbd>]]</kbd> | Next semantic URL |
 | <kbd>gu</kbd> | Move up the URL path |
 | <kbd>+</kbd> | Page zoom in |
 | <kbd>-</kbd> | Page zoom out |
 | <kbd>=</kbd> | Reset page zoom |
+
+### Letters on the page
+
+| Keys | Action |
+|---|---|
+| Displayed letters | Choose what has them |
+| <kbd>Enter</kbd> after a link | Open it in this tile |
+| <kbd>HJKL</kbd> after a link | Open it in a new tile on that side |
+| <kbd>Tab</kbd> | Change between links and buttons |
+| <kbd>Backspace</kbd> | Take back the last letter |
+| <kbd>Esc</kbd> | Take the letters away |
 
 ### Address field
 
@@ -94,7 +100,7 @@ commands that remain available there.
 | <kbd>t</kbd>, then <kbd>Enter</kbd> | Replace the current tile with a fresh search page |
 | <kbd>Alt</kbd> + <kbd>HJKL</kbd> | Focus a neighboring tile |
 | <kbd>Alt</kbd> + <kbd>W</kbd> | Close the active tile |
-| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>HJKL</kbd> | Resize the active tile |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>HJKL</kbd> | Move the edge of the active tile in that direction |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>HJKL</kbd> | Swap with a neighbor |
 | <kbd>Alt</kbd> + <kbd>Enter</kbd> | Toggle tile fullscreen |
 | <kbd>Alt</kbd> + <kbd>=</kbd> | Reset tile sizes |
@@ -108,7 +114,7 @@ commands that remain available there.
 |---|---|
 | <kbd>HJKL</kbd> or arrows | Select a visible tile |
 | <kbd>Enter</kbd> | Focus the selected tile |
-| <kbd>/</kbd> | Search visible tiles |
+| <kbd>/</kbd> | Search pages, Workspaces, notes and landmarks |
 | <kbd>m</kbd> | Move the tile to a Workspace |
 | <kbd>s</kbd> | Stash the selected tile |
 | <kbd>x</kbd> or <kbd>Delete</kbd> | Close the selected tile |
@@ -127,7 +133,7 @@ commands that remain available there.
 |---|---|
 | <kbd>HJKL</kbd> or arrows | Move the selection |
 | <kbd>Enter</kbd> | Open the selection |
-| <kbd>/</kbd> | Search Workspaces |
+| <kbd>/</kbd> | Search pages, Workspaces, notes and landmarks |
 | <kbd>n</kbd> or <kbd>a</kbd> | Create a Workspace |
 | <kbd>r</kbd> | Rename the selected Workspace |
 | <kbd>p</kbd> | Toggle landmark |
@@ -145,13 +151,16 @@ commands that remain available there.
 | Keys | Action |
 |---|---|
 | <kbd>f</kbd> | Find pages |
-| <kbd>Up</kbd> &vert; <kbd>Down</kbd> | Move selection |
+| <kbd>j</kbd> &vert; <kbd>k</kbd> | Move selection. Use the arrow keys while you search. |
 | Displayed letter | Select the matching page |
 | <kbd>Enter</kbd> | Jump to an available page |
 | <kbd>g</kbd> | Grab from another Workspace |
 | <kbd>c</kbd> | Clone into the current Workspace |
 | <kbd>s</kbd> | Stash when available |
 | <kbd>x</kbd> | Close when available |
+| <kbd>p</kbd> | Pause or play sound or video |
+| <kbd>b</kbd> &vert; <kbd>n</kbd> | Previous or next, when the site offers it |
+| <kbd>z</kbd> | Stop |
 | <kbd>m</kbd> | Mute the selected page, or the one that plays |
 | <kbd>T</kbd> or <kbd>Esc</kbd> | Close Open Page Control |
 
@@ -167,6 +176,32 @@ commands that remain available there.
 | <kbd>f</kbd> | Find history |
 | <kbd>Enter</kbd> | Open the selected page |
 | <kbd>Esc</kbd> or <kbd>Ctrl</kbd> + <kbd>H</kbd> | Close History |
+
+## Settings and other dialogs
+
+These work in settings, Site Controls and the questions Glub asks.
+
+| Keys | Action |
+|---|---|
+| <kbd>j</kbd> &vert; <kbd>k</kbd> or <kbd>Tab</kbd> | Move between controls |
+| <kbd>Enter</kbd> | Press the button, or switch the box |
+| <kbd>h</kbd> &vert; <kbd>l</kbd> | Change a list |
+| <kbd>f</kbd> | Put letters on the controls |
+| <kbd>Esc</kbd> | Close |
+
+## Move and resize Glub
+
+Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>. With more than one monitor, choose one first: with
+<kbd>HJKL</kbd> and <kbd>Enter</kbd>, or with its number. The window follows every key right away.
+
+| Keys | Action |
+|---|---|
+| <kbd>HJKL</kbd> or arrows | Move the window |
+| <kbd>Shift</kbd> + <kbd>HJKL</kbd> | Resize it |
+| <kbd>c</kbd> | Center it |
+| <kbd>f</kbd> | Fill the monitor |
+| <kbd>Enter</kbd> | Keep it there |
+| <kbd>Esc</kbd> | Put it back |
 
 ## Updates
 
@@ -200,5 +235,15 @@ commands that remain available there.
 | <kbd>e</kbd> | Make your own from it, or edit one of yours |
 | <kbd>c</kbd> | Copy it to share |
 | <kbd>p</kbd> | Go to the field for a shared theme |
+| <kbd>f</kbd> | Put letters on the themes and buttons |
 | <kbd>Delete</kbd>, twice | Delete one of your own |
 | <kbd>Esc</kbd> | Go back to the theme you had |
+
+## Keys that changed in 0.6.0
+
+| Action | Before | Now |
+|---|---|---|
+| Letters on links | <kbd>F</kbd> | <kbd>f</kbd>. <kbd>F</kbd> still works. |
+| Letters on buttons and text boxes | <kbd>f</kbd> | <kbd>i</kbd> |
+| Move Glub to another monitor | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
+| <kbd>o</kbd> | Opened the command palette | Goes to the search field of the tile |
